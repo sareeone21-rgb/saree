@@ -6,26 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
-import { 
-  Truck, 
-  MapPin, 
-  Clock, 
-  DollarSign, 
-  LogOut,
-  Navigation,
-  Phone,
-  CheckCircle,
-  XCircle,
-  Package,
-  Settings,
-  TrendingUp,
-  Activity,
-  Bell,
-  User,
-  Calendar,
-  Target,
-  RefreshCw
-} from 'lucide-react';
+import { Truck, MapPin, Clock, DollarSign, LogOut, Navigation, Phone, CircleCheck as CheckCircle, Circle as XCircle, Package, Settings, TrendingUp, Activity, Bell, User, Calendar, Target, RefreshCw } from 'lucide-react';
 import type { Order, Driver } from '@shared/schema';
 
 interface DriverDashboardProps {

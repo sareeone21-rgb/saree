@@ -5,12 +5,10 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Alert, AlertDescription } from '@/components/ui/alert';
-import { Loader2, Truck, Phone, Lock, Eye, EyeOff } from 'lucide-react';
-import { useToast } from '@/hooks/use-toast';
+import { Loader as Loader2, Truck, Phone, Lock, Eye, EyeOff } from 'lucide-react';
 
 export default function DriverLoginPage() {
   const [, setLocation] = useLocation();
-  const { toast } = useToast();
   const [formData, setFormData] = useState({
     phone: '',
     password: ''
@@ -58,6 +56,12 @@ export default function DriverLoginPage() {
         // حفظ بيانات السائق في localStorage
         localStorage.setItem('driver_token', result.token);
         localStorage.setItem('driver_user', JSON.stringify(result.user));
+        
+        // إضافة toast للنجاح
+        toast({
+          title: "تم تسجيل الدخول بنجاح",
+          description: `مرحباً ${result.user.name}`,
+        });
         
         // إعادة توجيه إلى تطبيق السائق
         setLocation('/driver');
